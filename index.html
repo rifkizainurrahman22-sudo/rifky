@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kuis Jangka Sorong – Kelas X TKR</title>
+<meta name="claude:search" content="Kuis pilihan ganda interaktif tentang jangka sorong untuk siswa kelas X Teknik Kendaraan Ringan (TKR). Berisi 10 soal, satu soal per layar, dengan umpan balik benar/salah, penjelasan singkat, skor akhir, dan tombol ulangi. Tampilan cerah dan ramah HP. Disebut juga latihan soal alat ukur, vernier caliper.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg1:#e0f2fe;--bg2:#fef9c3;--card:#ffffff;--text:#1e293b;--muted:#64748b;
+  --brand:#2563eb;--brand-d:#1d4ed8;--line:#cbd5e1;--opt:#f8fafc;
+  --ok:#16a34a;--ok-bg:#dcfce7;--bad:#dc2626;--bad-bg:#fee2e2;--note:#fff7ed;--note-line:#fdba74;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#0f2a47;--bg2:#2b2a12;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;
+    --brand:#3b82f6;--brand-d:#60a5fa;--line:#475569;--opt:#273449;
+    --ok:#4ade80;--ok-bg:#14532d;--bad:#f87171;--bad-bg:#7f1d1d;--note:#3b2a14;--note-line:#b45309;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#0f2a47;--bg2:#2b2a12;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;
+  --brand:#3b82f6;--brand-d:#60a5fa;--line:#475569;--opt:#273449;
+  --ok:#4ade80;--ok-bg:#14532d;--bad:#f87171;--bad-bg:#7f1d1d;--note:#3b2a14;--note-line:#b45309;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg1);background-image:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;
+  color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;
+  display:flex;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:560px}
+.card{background:var(--card);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(37,99,235,.15)}
+h1{font-size:1.5rem;margin:.2em 0 .4em;line-height:1.25}
+.emoji{font-size:3rem;line-height:1}
+p{margin:.4em 0}
+.muted{color:var(--muted);font-size:.95rem}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;font-weight:600;color:var(--muted);margin-bottom:8px}
+.bar{height:10px;background:var(--opt);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#2563eb);transition:width .3s}
+.q{font-size:1.15rem;font-weight:700;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;font:inherit;color:inherit;
+  background:var(--opt);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;cursor:pointer}
+.opt b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.opt:not(:disabled):active{transform:scale(.98)}
+.opt:disabled{cursor:default}
+.opt.ok{background:var(--ok-bg);border-color:var(--ok)}
+.opt.ok b{background:var(--ok)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.opt.bad b{background:var(--bad)}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;background:var(--note);border:2px solid var(--note-line)}
+.fb strong{display:block;font-size:1.05rem;margin-bottom:2px}
+.fb.ok{background:var(--ok-bg);border-color:var(--ok)}
+.fb.bad{background:var(--bad-bg);border-color:var(--bad)}
+.btn{display:block;width:100%;margin-top:14px;font:inherit;font-weight:700;font-size:1.05rem;color:#fff;
+  background:var(--brand);border:0;border-radius:14px;padding:14px;min-height:52px;cursor:pointer}
+.btn:active{background:var(--brand-d)}
+.hidden{display:none}
+.score{font-size:3.4rem;font-weight:800;color:var(--brand);margin:.1em 0;line-height:1.1}
+.center{text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="start" class="card center">
+    <div class="emoji">📏</div>
+    <h1>Kuis Jangka Sorong</h1>
+    <p class="muted">Kelas X TKR · 10 soal pilihan ganda</p>
+    <p>Pilih satu jawaban di setiap soal. Setelah menjawab, kamu akan langsung tahu benar atau salah beserta penjelasannya.</p>
+    <button class="btn" id="mulai">Mulai Kuis</button>
+  </section>
+
+  <section id="quiz" class="card hidden">
+    <div class="top"><span id="no">Soal 1 dari 10</span><span id="sk">Skor: 0</span></div>
+    <div class="bar"><i id="pg"></i></div>
+    <p class="q" id="tanya"></p>
+    <div class="opts" id="opts"></div>
+    <div class="fb hidden" id="fb"><strong id="fbt"></strong><span id="fbe"></span></div>
+    <button class="btn hidden" id="lanjut">Soal Berikutnya</button>
+  </section>
+
+  <section id="hasil" class="card center hidden">
+    <div class="emoji" id="hemo">🏆</div>
+    <h1 id="hjudul">Selesai!</h1>
+    <div class="score" id="hskor">0/10</div>
+    <p id="hpesan"></p>
+    <button class="btn" id="ulang">Ulangi</button>
+  </section>
+</div>
+
+<script>
+var DATA = [
+  {q:"Jangka sorong digunakan untuk mengukur ...",
+   o:["Panjang, diameter luar, diameter dalam, dan kedalaman benda","Tekanan kompresi silinder","Kekencangan baut (torsi)","Putaran mesin (rpm)"],a:0,
+   e:"Jangka sorong adalah alat ukur panjang serbaguna: bisa untuk diameter luar, diameter dalam, dan kedalaman."},
+  {q:"Kamu akan mengukur diameter luar sebuah piston. Bagian jangka sorong yang dipakai adalah ...",
+   o:["Rahang luar (rahang bawah)","Rahang dalam (rahang atas)","Batang ukur kedalaman","Baut pengunci"],a:0,
+   e:"Benda dijepit di antara rahang luar (rahang bawah) untuk mengukur diameter luar."},
+  {q:"Untuk mengukur diameter dalam lubang bushing, bagian yang dipakai adalah ...",
+   o:["Rahang luar (rahang bawah)","Rahang dalam (rahang atas)","Baut pengunci","Skala inci"],a:1,
+   e:"Rahang dalam (rahang atas) dimasukkan ke dalam lubang lalu dibuka sampai menyentuh dinding lubang."},
+  {q:"Untuk mengukur kedalaman alur atau lubang buntu, bagian yang dipakai adalah ...",
+   o:["Rahang dalam","Rahang luar","Skala nonius","Batang ukur kedalaman"],a:3,
+   e:"Batang ukur kedalaman (depth probe) ada di ujung belakang dan keluar saat rahang geser ditarik."},
+  {q:"Sebuah jangka sorong memiliki 50 garis skala nonius. Ketelitiannya adalah ...",
+   o:["0,1 mm","0,05 mm","0,02 mm","0,5 mm"],a:2,
+   e:"Ketelitian = 1 mm ÷ jumlah skala nonius = 1 ÷ 50 = 0,02 mm."},
+  {q:"Skala utama menunjukkan 24 mm. Garis nonius ke-12 berimpit dengan garis skala utama. Jika ketelitian 0,05 mm, hasil ukurnya ...",
+   o:["24,12 mm","24,60 mm","26,40 mm","12,24 mm"],a:1,
+   e:"Hasil = skala utama + (garis nonius × ketelitian) = 24 + (12 × 0,05) = 24,60 mm."},
+  {q:"Skala utama menunjukkan 15 mm. Garis nonius ke-7 berimpit. Jika ketelitian 0,02 mm, hasil ukurnya ...",
+   o:["15,07 mm","15,14 mm","15,70 mm","22,00 mm"],a:1,
+   e:"Hasil = 15 + (7 × 0,02) = 15 + 0,14 = 15,14 mm."},
+  {q:"Apa fungsi baut pengunci pada jangka sorong?",
+   o:["Menambah ketelitian alat","Menggeser rahang dengan halus","Mengunci rahang geser agar angka tidak berubah saat dibaca","Mengukur kedalaman lubang"],a:2,
+   e:"Setelah benda terjepit, rahang dikunci supaya hasil ukur tidak bergeser ketika alat diangkat dan dibaca."},
+  {q:"Saat rahang dirapatkan, garis nol skala nonius tidak berimpit dengan nol skala utama. Yang sebaiknya dilakukan adalah ...",
+   o:["Tetap mengukur dan mengabaikannya","Mencatat kesalahan nolnya, lalu mengoreksi hasil ukur","Memukul rahang agar lurus","Mengganti satuan ke inci"],a:1,
+   e:"Itu disebut kesalahan nol. Catat selisihnya dan koreksi hasil pengukuran, atau minta alat diperiksa/dikalibrasi."},
+  {q:"Cara merawat jangka sorong setelah dipakai yang benar adalah ...",
+   o:["Disimpan di kotak perkakas bersama kunci dan palu","Dibersihkan, diberi oli tipis, lalu disimpan di kotaknya","Direndam dalam bensin","Dibiarkan di atas mesin agar mudah diambil"],a:1,
+   e:"Bersihkan dari kotoran, beri lapisan oli tipis agar tidak berkarat, dan simpan di kotaknya supaya rahang tidak rusak."}
+];
+
+var $ = function(id){ return document.getElementById(id); };
+var qs = [], i = 0, skor = 0, sudah = false;
+
+function acak(arr){
+  for (var k = arr.length - 1; k > 0; k--){
+    var j = Math.floor(Math.random() * (k + 1)), t = arr[k]; arr[k] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function tampil(id){
+  ["start","quiz","hasil"].forEach(function(s){ $(s).classList.toggle("hidden", s !== id); });
+  window.scrollTo(0, 0);
+}
+function mulai(){
+  qs = DATA.map(function(d){
+    var benar = d.o[d.a];
+    var o = acak(d.o.slice());
+    return {q:d.q, o:o, a:o.indexOf(benar), e:d.e};
+  });
+  i = 0; skor = 0;
+  tampil("quiz");
+  soal();
+}
+function soal(){
+  var d = qs[i]; sudah = false;
+  $("no").textContent = "Soal " + (i + 1) + " dari " + qs.length;
+  $("sk").textContent = "Skor: " + skor;
+  $("pg").style.width = (i / qs.length * 100) + "%";
+  $("tanya").textContent = d.q;
+  var box = $("opts"); box.innerHTML = "";
+  d.o.forEach(function(t, n){
+    var b = document.createElement("button");
+    b.className = "opt"; b.type = "button";
+    var huruf = document.createElement("b"); huruf.textContent = "ABCD".charAt(n);
+    var teks = document.createElement("span"); teks.textContent = t;
+    b.appendChild(huruf); b.appendChild(teks);
+    b.onclick = function(){ jawab(n); };
+    box.appendChild(b);
+  });
+  $("fb").classList.add("hidden");
+  $("lanjut").classList.add("hidden");
+  $("lanjut").textContent = (i === qs.length - 1) ? "Lihat Skor" : "Soal Berikutnya";
+}
+function jawab(n){
+  if (sudah) return; sudah = true;
+  var d = qs[i], btn = $("opts").children, benar = (n === d.a);
+  for (var k = 0; k < btn.length; k++) btn[k].disabled = true;
+  btn[d.a].classList.add("ok");
+  if (!benar) btn[n].classList.add("bad");
+  if (benar) skor++;
+  $("sk").textContent = "Skor: " + skor;
+  $("pg").style.width = ((i + 1) / qs.length * 100) + "%";
+  var fb = $("fb");
+  fb.className = "fb " + (benar ? "ok" : "bad");
+  $("fbt").textContent = benar ? "✅ Benar!" : "❌ Salah. Jawaban yang benar: " + "ABCD".charAt(d.a);
+  $("fbe").textContent = d.e;
+  $("lanjut").classList.remove("hidden");
+  fb.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function lanjut(){
+  if (i < qs.length - 1){ i++; soal(); window.scrollTo(0, 0); }
+  else hasil();
+}
+function hasil(){
+  var p = skor / qs.length * 100, emo, judul, pesan;
+  if (p >= 80){ emo = "🏆"; judul = "Hebat sekali!"; pesan = "Kamu sudah paham cara memakai dan membaca jangka sorong. Pertahankan!"; }
+  else if (p >= 60){ emo = "👍"; judul = "Bagus!"; pesan = "Sedikit lagi. Latih lagi membaca skala utama dan nonius supaya makin lancar."; }
+  else { emo = "💪"; judul = "Ayo semangat!"; pesan = "Pelajari lagi bagian-bagian jangka sorong dan cara membacanya, lalu coba lagi."; }
+  $("hemo").textContent = emo; $("hjudul").textContent = judul;
+  $("hskor").textContent = skor + "/" + qs.length;
+  $("hpesan").textContent = pesan;
+  tampil("hasil");
+}
+$("mulai").onclick = mulai;
+$("lanjut").onclick = lanjut;
+$("ulang").onclick = mulai;
+</script>
+</body>
+</html>
